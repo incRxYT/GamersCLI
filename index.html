@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamersCLI</title>
+  <style>
+    :root {
+      --bg: #070A12;
+      --panel: rgba(20, 25, 40, 0.7);
+      --border: rgba(0, 255, 255, 0.15);
+      --neon: #00f5ff;
+      --neon2: #7c4dff;
+      --text: #e6f1ff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0a1020, var(--bg));
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* animated glow background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(0,245,255,0.08), transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(124,77,255,0.08), transparent 40%);
+      animation: floatBG 10s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+
+    @keyframes floatBG {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      font-size: 52px;
+      margin: 0;
+      text-shadow: 0 0 10px var(--neon), 0 0 30px var(--neon2);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px var(--neon); }
+      to { text-shadow: 0 0 20px var(--neon2), 0 0 40px var(--neon); }
+    }
+
+    .tagline {
+      color: #9fb3c8;
+      margin-top: 10px;
+      animation: fadeIn 2s ease;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      animation: slideUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.4s; }
+    section:nth-child(4) { animation-delay: 0.6s; }
+    section:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h2 {
+      border-left: 4px solid var(--neon);
+      padding-left: 10px;
+      color: white;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,245,255,0.05);
+    }
+
+    code {
+      display: inline-block;
+      background: rgba(0,0,0,0.4);
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin: 4px 0;
+      color: var(--neon);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #5f6c7b;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    /* hover neon effect */
+    .box:hover {
+      box-shadow: 0 0 15px var(--neon), 0 0 30px rgba(124,77,255,0.2);
+      transform: scale(1.01);
+      transition: 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GamersCLI</h1>
+  <div class="tagline">Neon-powered gaming CLI for installs, tweaks, and system control</div>
+</header>
+
+<main>
+
+  <section>
+    <h2>What is GamersCLI?</h2>
+    <div class="box">
+      A command-line tool built for gamers. Install apps, optimize your PC, and manage gaming tools with simple commands and fast execution.
+    </div>
+  </section>
+
+  <section>
+    <h2>Install Commands (v0.1.1)</h2>
+    <div class="box">
+      <code>gamerscli install steam</code><br>
+      <code>gamerscli install discord</code><br>
+      <code>gamerscli install nvidia-app</code><br>
+      <code>gamerscli install itch</code><br>
+      <code>gamerscli install battlenet</code><br>
+      <code>gamerscli install osu</code>
+    </div>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <div class="box">
+      Hybrid install system:
+      <ul>
+        <li>Winget first (fast path)</li>
+        <li>Fallback to official downloads</li>
+        <li>Files stored in <code>%TEMP%\\GamersCLI\\</code></li>
+        <li>Installer runs visibly (no hidden installs)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Safety Rules</h2>
+    <div class="box">
+      <ul>
+        <li>No silent installs</li>
+        <li>Trusted sources only</li>
+        <li>Blocked URLs are rejected instantly</li>
+        <li>All actions are logged</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>About</h2>
+    <div class="box">
+      GamersCLI is an early-stage CLI project focused on gaming setup automation, optimization, and simplicity.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  GamersCLI • CLI Project • GitHub Pages
+</footer>
+
+</body>
+</html>
